@@ -1,5 +1,28 @@
 # EyeCue
 
+![EyeCue, Best Thesis. Screenshots show the same chair in the camera view and the depth view.](docs/eyecue-cover.jpg)
+
+EyeCue helps blind and low-vision Android users identify nearby objects. It speaks the object’s name, direction and estimated distance. For example, you might hear “Chair, center, about 2.1 m.” Detection runs offline.
+
+## Get EyeCue for Android
+
+[**Check for Android downloads on GitHub Releases**](https://github.com/nmarcusg/eyecue_flutter/releases)
+
+The first public APK is pending. If no release is listed, there is no installer available yet. GitHub’s **Download ZIP** contains source code.
+
+### Install a published release
+
+1. On your Android phone, open the releases page above and choose the latest stable release.
+2. Under **Assets**, download **EyeCue.apk**. Choose the APK rather than the source archive.
+3. Open the downloaded file and tap **Install**. If Android asks, allow your browser or file manager to install this app, then turn that permission back off after installation.
+4. Open EyeCue, allow camera access and turn up the media volume. Try a familiar object such as a chair. Ensure speech is enabled if you want spoken cues.
+
+For updates, download the newer APK from the same page. If Android reports a signature conflict with an existing installation, use the original installation channel.
+
+**Distance is approximate.** EyeCue can miss objects or report an incorrect location. Keep using your usual mobility aids.
+
+## How it works
+
 EyeCue is an Android app that detects objects on-device and provides spoken object, position, and approximate distance guidance. The current checkout uses a campus-trained detector with 14 labels, a vendored native Ultralytics engine, and optional monocular depth estimation.
 
 > Documentation reviewed on **2026-11-16** against local `main` at `aadf9e0`. The version declared in `pubspec.yaml` is `1.0.0+1`; CI can override it. Earlier `v0.2.x` versions and test counts are historical records, not a statement about the latest published release. No Play Console or live service status was verified in this documentation pass.

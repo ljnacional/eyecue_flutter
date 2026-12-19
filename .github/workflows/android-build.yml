@@ -7,6 +7,10 @@ on:
     branches: [main, dev]
   workflow_dispatch:
     inputs:
+      publish_github:
+        description: Publish cleared public APK on GitHub (requires signed_release, no Play or Study, explicit pubspec version)
+        type: boolean
+        default: false
       signed_release:
         description: Build signed APK and Play AAB (main only; signing secrets required)
         type: boolean
@@ -58,6 +62,12 @@ jobs:
         env:
           BUILD_REF: ${{ github.ref }}
         run: |
+          if [[ "${{ inputs.publish_github }}" == true ]]; then
+            if [[ "$SIGNED_RELEASE" != true || "$UPLOAD_INTERNAL" == true || "$STUDY_BUILD" == true || "${{ inputs.build_number != '' }}" != true ]]; then
+              echo '::error::Select signed release only, disable Play upload and specify the pubspec build number.'; exit 1
+            fi
+            grep -Fx "version: $BUILD_NAME+$BUILD_NUMBER" pubspec.yaml
+          fi
           if [[ "$SIGNED_RELEASE" == true && "$STUDY_BUILD" == true ]]; then
             echo '::error::Study installations are separate from Play releases.'; exit 1
           fi
@@ -297,3 +307,26 @@ jobs:
       - name: Remove signing material
         if: always()
         run: rm -f "$RUNNER_TEMP/eyecue-upload.jks" "$RUNNER_TEMP/eyecue-play-service-account.json"
+
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_github && inputs.signed_release && !inputs.study_build && !inputs.upload_internal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    concurrency: eyecue-public-release
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-tags: true
+      - name: Verify and publish only the signed public APK and matching source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_NAME: ${{ inputs.build_name }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name "eyecue-android-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" --dir dist
+          bash .github/scripts/publish-android.sh

@@ -122,3 +122,15 @@ References: [manual workflows](https://docs.github.com/en/actions/how-tos/manage
 [artifact upload](https://github.com/actions/upload-artifact),
 [Flutter setup](https://github.com/subosito/flutter-action),
 [Android app signing](https://developer.android.com/studio/publish/app-signing).
+
+## Publish a signed public APK to GitHub Releases
+
+Check the [distribution review](../THIRD_PARTY_NOTICES.md#6) and [release checklist](release-procedure.md) first. Select a fresh version in `pubspec.yaml` with an increasing Android version code. Keep using the project's release signing key for future GitHub updates.
+
+1. Open **Actions → Android cloud build → Run workflow** on `main`.
+2. Enable **signed_release** and **publish_github**. Disable **upload_internal** and **study_build**.
+3. Enter both parts of the version from `pubspec.yaml`. For example, `1.0.0+1` means name `1.0.0`, number `1`.
+4. Run the workflow. The publish job downloads only that run's artifact, checks the signature, version, package, permissions and models, and stages a draft before publishing. If upload fails, inspect any draft before retrying. Rerun the entire workflow for a new artifact.
+5. Verify the [latest installer](https://github.com/nmarcusg/eyecue_flutter/releases/latest/download/EyeCue.apk) and checksum. After the first publication, replace the pending notice in the README with that direct link.
+
+Normal pushes, test builds, Study builds and Play uploads cannot publish a GitHub release.
