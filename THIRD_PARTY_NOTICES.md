@@ -95,7 +95,7 @@ files.
 | Asset | Size | SHA-256 | Provenance |
 | --- | --- | --- | --- |
 | `assets/yolo26n-depth_w8a32.tflite` | 5 474 749 B | `8c7f242c2a8c339c6721863e103e17e026cbd784c9a3d031a8e902660c364311` | official `yolo26n-depth_w8a32.tflite` from the pinned `yolo-flutter-app` release `v0.6.6`, copied unchanged; its own `metadata.json` declares `"license": "AGPL-3.0 License (https://ultralytics.com/license)"` |
-| `assets/eyecue_v8_campus_only_w8a32.tflite` | 3 452 275 B | `91c25102eb1d2f42a94f7a563118f93605ee0e9e3e8ba2a85157f25bb0a8e2a1` | Embedded metadata describes a campus-only detector, identifies Ultralytics version 8.4.197, task `detect`, quantization `w8a32`, and declares AGPL-3.0. `assets/labels.txt` supplies 14 classes in index order: `bench`, `bicycle`, `car`, `cat`, `chair`, `door`, `fan`, `hand-rails`, `person`, `pole`, `stairs`, `table`, `trash_bin`, `warning_marker`. The embedded metadata names a training-data path but does not establish dataset provenance, training rights, or distribution authorization; those remain unresolved. |
+| `assets/eyecue_v8_campus_only_w8a32.tflite` | 3 452 275 B | `91c25102eb1d2f42a94f7a563118f93605ee0e9e3e8ba2a85157f25bb0a8e2a1` | Embedded metadata describes a campus-only detector, identifies Ultralytics version 8.4.197, task `detect`, quantization `w8a32`, and declares AGPL-3.0. `assets/labels.txt` supplies 14 classes in index order: `bench`, `bicycle`, `car`, `cat`, `chair`, `door`, `fan`, `hand-rails`, `person`, `pole`, `stairs`, `table`, `trash_bin`, `warning_marker`. The embedded metadata names a training-data path but does not establish dataset provenance, training rights, or distribution authorization; see the [team account of the V8 split](docs/model-assets.md#campus-training-data) for additional evidence. |
 
 Details and validation guarantees: [`docs/model-assets.md`](docs/model-assets.md).
 The campus detector's metadata contains an AGPL-3.0 license string. This record
@@ -112,7 +112,7 @@ Obligations that follow from shipping these weights:
   not source code; the training pipeline is not in this repository). Whether the
   bundled weights trigger §5/§6 at all, and what "source" means for them, is review
   item **R1** in §6 — **no opinion is offered here**.
-* The detection model metadata declares AGPL-3.0, but the training pipeline and dataset provenance are not established here; review item **R2** remains open.
+* The detection model metadata declares AGPL-3.0, but the team account covers the final campus split only. The earlier checkpoint history and distribution rights remain unverified; review item **R2** remains open.
 
 ## 4. Dart / Flutter dependencies (`pubspec.lock`)
 
@@ -178,7 +178,7 @@ reviewed by counsel, and nothing in this file states that AGPL compliance is ver
 | # | Question | Why it matters |
 | --- | --- | --- |
 | R1 | Do the bundled Ultralytics **weights** trigger AGPL-3.0 §5/§6, and if so what counts as their "corresponding source"? | the models are redistributed inside the app bundle; the training pipeline is not here |
-| R2 | Is the detector's provenance and distribution authorization sufficient? | its metadata declares AGPL-3.0 and names a training-data path, but the dataset, training pipeline, and distribution rights are not established here |
+| R2 | Is the detector's provenance and distribution authorization sufficient? | its metadata declares AGPL-3.0 and names a training-data path, and the team reports collecting the campus data. Earlier checkpoint history, the full training pipeline and redistribution rights remain unverified |
 | R3 | Do the eight plugin deviations satisfy AGPL-3.0's "prominent notices … that you changed the files" requirement? | the plugin is a modified AGPL-3.0 work |
 | R4 | Are all 99 pub dependencies under terms compatible with distribution and with the app's eventual licence? | no licence audit has been performed here |
 | R5 | Do the native/AAR licences (AndroidX, LiteRT, Ultralytics native) require notices this repository does not currently produce? | redistributed binaries carry notice obligations |

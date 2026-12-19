@@ -24,10 +24,33 @@ model, labels, or metadata is downloaded at runtime.
 
 The ordered class labels are `bench`, `bicycle`, `car`, `cat`, `chair`, `door`,
 `fan`, `hand-rails`, `person`, `pole`, `stairs`, `table`, `trash_bin`, and
-`warning_marker`. Do not interpret class IDs as COCO IDs. The model was supplied
-as a campus-trained artifact; its training pipeline and dataset provenance are
-not in this repository. See [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)
-for the recorded provenance statement and unresolved review items.
+`warning_marker`. Do not interpret class IDs as COCO IDs. See the
+[third-party notices](../THIRD_PARTY_NOTICES.md) for open distribution questions.
+
+### Campus training data
+
+The EyeCue team reports that it collected the campus imagery and prepared
+the 1,251 training images in the V8 campus split, including any augmented
+versions. This count refers to training examples, not unique photographs.
+The team used Roboflow for annotation and dataset preparation.
+
+The saved comparison in `EyeCue_YOLOv8_Training.ipynb` records two 20-epoch
+runs initialized from `campus_v8_yolov8n_20261102_203725/weights/best.pt`:
+
+| Run | Training images | Additional ROD images |
+| --- | ---: | ---: |
+| `campus_v8_only_control_20261103_151037` | 1,251 | 0 |
+| `campus_v8_rod_keep_pilot_20261103_144639` | 1,266 | 15 |
+
+The W8A32 evaluation notebook references the campus-only export directory
+and the filename above. Its saved output does not show the file digest.
+Compare the `model_sha256` field in `w8a32_test_summary.json` with the
+repository digest before attributing that evaluation to this exact binary.
+
+The campus-only label describes the final fine-tuning split. The earlier
+training history of the shared checkpoint remains incomplete. The repository
+does not include raw campus images or the full training pipeline. This account
+of data collection does not establish redistribution rights.
 
 ## Optional depth model
 
