@@ -6,14 +6,14 @@ EyeCue helps blind and low-vision Android users identify nearby objects. It spea
 
 ## Get EyeCue for Android
 
-[**Check for Android downloads on GitHub Releases**](https://github.com/nmarcusg/eyecue_flutter/releases)
+[**Find the Android installer on GitHub Releases**](https://github.com/nmarcusg/eyecue_flutter/releases)
 
-The first public APK is pending. If no release is listed, there is no installer available yet. GitHub’s **Download ZIP** contains source code.
+Look for **EyeCue.apk** under the latest release. If the page is empty, there’s no public installer yet. GitHub’s **Download ZIP** contains the source code.
 
 ### Install a published release
 
 1. On your Android phone, open the releases page above and choose the latest stable release.
-2. Under **Assets**, download **EyeCue.apk**. Choose the APK rather than the source archive.
+2. Tap **Download EyeCue for Android** at the top of the release notes. You can also find **EyeCue.apk** under **Assets**.
 3. Open the downloaded file and tap **Install**. If Android asks, allow your browser or file manager to install this app, then turn that permission back off after installation.
 4. Open EyeCue, allow camera access and turn up the media volume. Try a familiar object such as a chair. Ensure speech is enabled if you want spoken cues.
 
